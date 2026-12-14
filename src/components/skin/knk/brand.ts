@@ -41,6 +41,7 @@ export const NAV_LINKS: NavLink[] = [
       { label: "Laser", to: "/skin-aesthetics/laser-treatment" },
     ],
   },
+  { label: "Aesthetic Treatments", kind: "route", to: "/aesthetic-treatments" },
 ];
 
 export const BOOK_CONSULTATION_HASH = "#book-consultation";

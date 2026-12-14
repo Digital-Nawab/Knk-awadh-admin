@@ -276,6 +276,20 @@ CREATE TABLE IF NOT EXISTS service_process_steps (
     INDEX idx_category_slug (category_slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 17. Skin Creatives Table (9:16 vertical promotional creatives for /skin-creative)
+CREATE TABLE IF NOT EXISTS skin_creatives (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    alt_text VARCHAR(255) NULL,
+    image_url VARCHAR(255) NOT NULL,
+    display_order INT DEFAULT 1,
+    is_active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_display_order (display_order),
+    INDEX idx_is_active (is_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 
 

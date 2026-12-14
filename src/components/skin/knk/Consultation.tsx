@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -39,6 +40,7 @@ const consultationSchema = z.object({
 type ConsultationValues = z.infer<typeof consultationSchema>;
 
 const Consultation = () => {
+  const router = useRouter();
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
 
@@ -49,6 +51,8 @@ const Consultation = () => {
 
   const onSubmit = async (values: ConsultationValues) => {
     setSubmitting(true);
+    const consultationDate = new Date().toISOString().split("T")[0];
+    const branchLocation = "KNK SKKIN Hazratganj";
     try {
       const res = await fetch("/api/bookings", {
         method: "POST",
@@ -59,32 +63,50 @@ const Consultation = () => {
           service: values.areaOfConcern,
           service_or_course: values.areaOfConcern,
           form_type: "skin_consultation",
-          branch_location: "KNK SKKIN Hazratganj",
+          branch_location: branchLocation,
           message: values.notes ? `${values.notes} (Concern: ${values.areaOfConcern})` : `Skin consultation for ${values.areaOfConcern}`,
-          date: new Date().toISOString().split("T")[0],
+          date: consultationDate,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        toast({
-          title: "Consultation Request Received",
-          description: `Thank you, ${values.fullName}! Your consultation for "${values.areaOfConcern}" has been registered. Our doctor will contact you shortly.`,
-        });
+      if (res.ok && data?.success) {
+        const bookingId = data.bookingId ? String(data.bookingId) : "";
+        const requestNumber = data.requestNumber ? String(data.requestNumber) : "";
+
+        if (typeof window !== "undefined") {
+          try {
+            sessionStorage.setItem(
+              "knk_skin_thankyou",
+              JSON.stringify({
+                bookingId,
+                requestNumber,
+                name: values.fullName,
+                service: values.areaOfConcern,
+                date: consultationDate,
+                location: branchLocation,
+              }),
+            );
+          } catch {}
+        }
+
         form.reset({ fullName: "", phone: "", areaOfConcern: undefined, notes: "" });
+        router.push(
+          `/skin-aesthetics/thank-you?requestNumber=${encodeURIComponent(requestNumber)}&bookingId=${encodeURIComponent(bookingId)}`,
+        );
       } else {
         toast({
-          title: "Booking Notice",
-          description: data?.error || `Thank you, ${values.fullName}. Our team has received your inquiry.`,
+          variant: "destructive",
+          title: "Submission Error",
+          description: data?.error || "Unable to register your consultation. Please check your details and try again.",
         });
-        form.reset({ fullName: "", phone: "", areaOfConcern: undefined, notes: "" });
       }
     } catch {
       toast({
-        title: "Consultation Request Received",
-        description: `Thank you, ${values.fullName}. Our team has received your details and will call you.`,
+        variant: "destructive",
+        title: "Network Error",
+        description: "Unable to submit your request right now. Please try again or call our clinic.",
       });
-      form.reset({ fullName: "", phone: "", areaOfConcern: undefined, notes: "" });
     } finally {
       setSubmitting(false);
     }

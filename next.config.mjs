@@ -107,6 +107,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/skin-creative',
+        destination: '/aesthetic-treatments',
+        permanent: true,
+      },
+      {
+        source: '/admin/skin-creative',
+        destination: '/admin/aesthetic-treatments',
+        permanent: true,
+      },
+      {
         source: '/best-deal',
         destination: '/offers',
         statusCode: 301,

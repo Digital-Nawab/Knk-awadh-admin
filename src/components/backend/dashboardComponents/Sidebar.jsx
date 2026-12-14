@@ -140,6 +140,17 @@ const links = [
         ),
     },
     {
+        label: "Aesthetic Treatments",
+        href: "/admin/aesthetic-treatments",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M10 18h4" />
+                <path d="m9.5 10.5 2 2 3.5-4" />
+            </svg>
+        ),
+    },
+    {
         label: "Enroll Course",
         href: "/admin/courses",
         icon: (

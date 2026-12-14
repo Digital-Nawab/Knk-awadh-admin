@@ -140,7 +140,7 @@ const Navigation = () => {
             aria-label="Primary"
             className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10"
           >
-            <Link href="/skin-aesthetics" aria-label="KNK SKKIN home" className="shrink-0">
+            <Link href="/" aria-label="KNK Awadh home" className="shrink-0">
               <img
                 src={scrolled ? LOGO_ON_LIGHT : LOGO_ON_DARK}
                 alt="KNK SKKIN"
@@ -223,7 +223,7 @@ const Navigation = () => {
                     <Link
                       href={target}
                       onClick={(e) => handleSmoothAnchor(e, target)}
-                      className={`label-xs link-line transition-colors duration-300 ${
+                      className={`label-xs link-line whitespace-nowrap transition-colors duration-300 ${
                         scrolled
                           ? isActive(link)
                             ? "text-[#9C7A2E] font-semibold"

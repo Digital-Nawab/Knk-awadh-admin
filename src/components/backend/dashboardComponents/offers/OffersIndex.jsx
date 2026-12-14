@@ -400,11 +400,11 @@ export default function OffersIndex() {
                     </button>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                     {filteredOffers.map((offer) => (
                         <div
                             key={offer.id}
-                            className={`group relative flex flex-col rounded-2xl bg-white border transition-all duration-300 overflow-hidden shadow-sm hover:shadow-md ${
+                            className={`group relative flex flex-col w-full max-w-[290px] rounded-2xl bg-white border transition-all duration-300 overflow-hidden shadow-sm hover:shadow-md ${
                                 offer.isActive ? "border-border/80" : "border-border/40 opacity-70 bg-secondary/30"
                             }`}
                         >
@@ -439,7 +439,7 @@ export default function OffersIndex() {
                             </div>
 
                             {/* Card Footer: Alt text & Actions */}
-                            <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                                 <div>
                                     <span className="font-sans text-[9px] uppercase tracking-wider text-gold-deep font-semibold block">
                                         Alt Text / Title

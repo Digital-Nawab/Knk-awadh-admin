@@ -606,6 +606,22 @@ export async function initDatabase() {
             await db.query("UPDATE offers SET image_url = '/admin-assets/offers/offer_3.webp' WHERE id = 3");
         }
 
+        // 14. Skin Creatives Table (9:16 promotional creatives for /skin-creative)
+        await db.query(`
+            CREATE TABLE IF NOT EXISTS skin_creatives (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                alt_text VARCHAR(255) NULL,
+                image_url VARCHAR(255) NOT NULL,
+                display_order INT DEFAULT 1,
+                is_active TINYINT(1) DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                INDEX idx_display_order (display_order),
+                INDEX idx_is_active (is_active)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        `);
+
         return { success: true, message: "Database tables and seed data initialized successfully." };
     } catch (error) {
         console.error("Database initialization error:", error);
