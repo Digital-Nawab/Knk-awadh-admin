@@ -276,8 +276,8 @@ CREATE TABLE IF NOT EXISTS service_process_steps (
     INDEX idx_category_slug (category_slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 17. Skin Creatives Table (9:16 vertical promotional creatives for /skin-creative)
-CREATE TABLE IF NOT EXISTS skin_creatives (
+-- 17. Aesthetic Treatments Table (9:16 vertical promotional creatives for /aesthetic-treatments)
+CREATE TABLE IF NOT EXISTS aesthetic_treatments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     alt_text VARCHAR(255) NULL,

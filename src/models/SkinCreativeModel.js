@@ -14,28 +14,33 @@ const mapCreativeRow = (row) => ({
 const SkinCreativeModel = {
     async ensureTable() {
         try {
-            await db.query("SELECT 1 FROM skin_creatives LIMIT 1");
+            await db.query("SELECT 1 FROM aesthetic_treatments LIMIT 1");
         } catch {
-            await db.query(`
-                CREATE TABLE IF NOT EXISTS skin_creatives (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    title VARCHAR(255) NOT NULL,
-                    alt_text VARCHAR(255) NULL,
-                    image_url VARCHAR(255) NOT NULL,
-                    display_order INT DEFAULT 1,
-                    is_active TINYINT(1) DEFAULT 1,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                    INDEX idx_display_order (display_order),
-                    INDEX idx_is_active (is_active)
-                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-            `);
+            const [legacy] = await db.query("SHOW TABLES LIKE 'skin_creatives'");
+            if (legacy.length > 0) {
+                await db.query("RENAME TABLE skin_creatives TO aesthetic_treatments");
+            } else {
+                await db.query(`
+                    CREATE TABLE IF NOT EXISTS aesthetic_treatments (
+                        id INT AUTO_INCREMENT PRIMARY KEY,
+                        title VARCHAR(255) NOT NULL,
+                        alt_text VARCHAR(255) NULL,
+                        image_url VARCHAR(255) NOT NULL,
+                        display_order INT DEFAULT 1,
+                        is_active TINYINT(1) DEFAULT 1,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                        INDEX idx_display_order (display_order),
+                        INDEX idx_is_active (is_active)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+                `);
+            }
         }
     },
 
     async getAll({ activeOnly = false, status = "all", search = null } = {}) {
         await this.ensureTable();
-        let query = "SELECT * FROM skin_creatives WHERE 1=1";
+        let query = "SELECT * FROM aesthetic_treatments WHERE 1=1";
         const params = [];
 
         if (activeOnly || status === "active") {
@@ -62,7 +67,7 @@ const SkinCreativeModel = {
 
     async getById(id) {
         await this.ensureTable();
-        const [rows] = await db.query("SELECT * FROM skin_creatives WHERE id = ? LIMIT 1", [id]);
+        const [rows] = await db.query("SELECT * FROM aesthetic_treatments WHERE id = ? LIMIT 1", [id]);
         if (!rows || rows.length === 0) return null;
         return mapCreativeRow(rows[0]);
     },
@@ -73,16 +78,16 @@ const SkinCreativeModel = {
         let order = displayOrder;
         if (order === null || order === undefined || isNaN(order)) {
             const [maxRow] = await db.query(
-                "SELECT COALESCE(MAX(display_order), 0) + 1 AS next_order FROM skin_creatives"
+                "SELECT COALESCE(MAX(display_order), 0) + 1 AS next_order FROM aesthetic_treatments"
             );
             order = maxRow[0]?.next_order || 1;
         }
 
         const alt = (altText || title || "").trim();
-        const finalTitle = (title || alt || "Skin Creative").trim();
+        const finalTitle = (title || alt || "Aesthetic Treatment").trim();
 
         const [result] = await db.query(
-            `INSERT INTO skin_creatives (title, alt_text, image_url, display_order, is_active)
+            `INSERT INTO aesthetic_treatments (title, alt_text, image_url, display_order, is_active)
              VALUES (?, ?, ?, ?, ?)`,
             [finalTitle, alt || null, imageUrl, Number(order) || 1, isActive ? 1 : 0]
         );
@@ -109,7 +114,7 @@ const SkinCreativeModel = {
             data.isActive !== undefined ? (data.isActive ? 1 : 0) : existing.isActive ? 1 : 0;
 
         await db.query(
-            `UPDATE skin_creatives
+            `UPDATE aesthetic_treatments
              SET title = ?, alt_text = ?, image_url = ?, display_order = ?, is_active = ?
              WHERE id = ?`,
             [updatedTitle, updatedAlt || null, updatedImage, updatedOrder, updatedActive, id]
@@ -123,7 +128,7 @@ const SkinCreativeModel = {
         const existing = await this.getById(id);
         if (!existing) return null;
 
-        await db.query("UPDATE skin_creatives SET is_active = ? WHERE id = ?", [isActive ? 1 : 0, id]);
+        await db.query("UPDATE aesthetic_treatments SET is_active = ? WHERE id = ?", [isActive ? 1 : 0, id]);
         return this.getById(id);
     },
 
@@ -132,7 +137,7 @@ const SkinCreativeModel = {
         const existing = await this.getById(id);
         if (!existing) return null;
 
-        await db.query("DELETE FROM skin_creatives WHERE id = ?", [id]);
+        await db.query("DELETE FROM aesthetic_treatments WHERE id = ?", [id]);
         return existing;
     },
 };
