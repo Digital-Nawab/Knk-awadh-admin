@@ -137,6 +137,8 @@ const Consultation = () => {
               {/* Real consultation line not yet provided by the client — placeholder only, never a live tel: link. */}
               <p className="mt-3 font-display text-2xl text-secondary-foreground/90">
                 {CONTACT.phonePlaceholder}
+                <span className="mx-2 text-secondary-foreground/40">/</span>
+                {CONTACT.secondaryPhone}
               </p>
             </div>
           </Reveal>

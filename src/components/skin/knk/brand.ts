@@ -5,15 +5,16 @@ export const LOGO_ON_LIGHT = "/skin/assets/knk-skkin-logo-light.png";
 
 export const CONTACT = {
   address:
-    "Ground Floor, 11 B, Tilak Marg (Opposite Ganna Sansthaan), Dalibagh Colony, Hazratganj",
-  city: "Lucknow",
+    "11 B, LGF, Tilak Marg, opp. Ganna Sansthan, Dalibagh Colony, Hazratganj",
+  city: "Lucknow, Uttar Pradesh 226001",
   phonePlaceholder: "+91 88810 00529",
+  secondaryPhone: "+91 88810 00431",
   emailPlaceholder: "info@knksalonawadh.com",
   instagramUrl: "https://www.instagram.com/knk_awadh/",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(
-      "KNK SKKIN, Ground Floor, 11 B, Tilak Marg, Dalibagh Colony, Hazratganj, Lucknow",
+      "KNK SKKIN, 11 B, LGF, Tilak Marg, opp. Ganna Sansthan, Dalibagh Colony, Hazratganj, Lucknow, Uttar Pradesh 226001",
     ),
 };
 

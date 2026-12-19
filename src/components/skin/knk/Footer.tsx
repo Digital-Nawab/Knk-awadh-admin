@@ -68,6 +68,13 @@ const Footer = () => (
             >
               {CONTACT.phonePlaceholder}
             </a>
+            <span className="mx-2 text-secondary-foreground/40">|</span>
+            <a
+              href={`tel:${CONTACT.secondaryPhone.replace(/\s+/g, '')}`}
+              className="hover:text-gold transition-colors"
+            >
+              {CONTACT.secondaryPhone}
+            </a>
           </p>
           <p className="text-sm text-secondary-foreground/80">
             <a
